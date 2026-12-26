@@ -1,0 +1,21 @@
+{
+  "name": "matematika-shqip",
+  "displayName": "Matematika shqip",
+  "version": "0.1.0",
+  "description": "Matematikë në shqip të saktë dhe të njëtrajtshme: gjuha dhe termat, kontrolli i teksteve, LaTeX në Word, leksione Beamer. Correct and consistent mathematical Albanian.",
+  "author": {
+    "name": "Ermal Feleqi, Universiteti i Vlorës"
+  },
+  "homepage": "https://github.com/feleqi/matematika-shqip",
+  "repository": "https://github.com/feleqi/matematika-shqip",
+  "license": "MIT",
+  "keywords": [
+    "shqip",
+    "albanian",
+    "matematikë",
+    "mathematics",
+    "latex",
+    "beamer",
+    "word"
+  ]
+}
