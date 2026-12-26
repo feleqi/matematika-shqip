@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Kontroll gjuhësor për tekste matematikore në shqip (.tex, .docx, .md, .txt).
+
+Përdorimi:  python3 kontroll.py skedari [dosje me tekste të vjetra të autorit ...]
+
+NORMA      gabime të mundshme: gjinia, nyja, "Le" pa "të", mungesa e ë-së
+TERMAT     dy variante për të njëjtin nocion brenda një teksti
+FJALË      fjalë që nuk gjenden në tekstet e vjetra: gabim shtypi, fjalë e
+           shpikur ose term i ri (vetëm kur jepen dosje)
+
+Çdo gjetje është pyetje, jo vendim: lexoje fjalinë para se ta ndryshosh.
+Te .docx numrat janë paragrafë, te skedarët e tjerë janë rreshta.
+"""
+import glob
+import os
+import re
+import sys
+import unicodedata
+import zipfile
+from html import unescape
+
+# Emra mashkullorë me shumës në -e: në shumës marrin femërore.
+E = ("limite|funksione|integrale|intervale|vargje|ekuacione|polinome|sisteme|elemente|probleme|ushtrime|"
+     "përkufizime|rezultate|kritere|barazime|mosbarazime|shënime|transformime|kushte|raste|grupe|kënde|"
+     "segmente|diagrame")
+# Emra femërorë që dalin shpesh pas numrit tri.
+F = ("pika|pjesë|zgjidhje|rrënjë|vlera|mënyra|kufiza|brinjë|faqe|drejtëza|bashkësi|teorema|matrica|"
+     "ndryshore|shuma|seri")
+MATEMATIKANE = ("Banach|Bernoulli|Bolzano|Cantor|Cauchy|Darboux|Fermat|Fourier|Gauss|Green|Heine|Hilbert|L'Hôpital|"
+               "Hôpital|Lagrange|Laplace|Leibniz|Newton|Riemann|Rolle|Schwarz|Stokes|Taylor|Weierstrass")
+
+NORMA = [
+    # Le x një numër -> Le të jetë x një numër
+    r"(?-i:(?<!\w)Le (?!të\b|ta\b|t['’ʼ]|tua\b)\S+)",
+    # limitet e mëposhtëm -> limitet e mëposhtme
+    rf"\b(?:{E})(?:t|ve|vet)? (?:\w+isht )?(?:e|të) (?:\w+ëm|hapur|mbyllur|kufizuar|caktuar|pacaktuar|përcaktuar|"
+    r"dhënë|njohur|barabartë|njëjtë|dyfishtë|trefishtë|thjeshtë|plotë|tillë)\b",
+    # funksione linearë -> funksione lineare
+    rf"\b(?:{E})(?:t|ve|vet)? \w{{2,}}(?:al|ar|or|ik|iv|on|ent|ant)ë\b",
+    # numra reale -> numra realë
+    r"\bnumra(?:t|ve|vet)? (?:reale|natyrore|racionale|iracionale|komplekse|pozitive|negative)\b",
+    r"\b(?:numra|vektorë|operatorë|shembuj)(?:t|ve|vet)? (?:\w+isht )?(?:e|të) "
+    r"(?:\w+(?:shme|htme|rme)|plota|dhëna|njëjta|barabarta|pavarura|varura|kufizuara)\b",
+    # f është e vazhdueshme -> f është i vazhdueshëm
+    r"(?-i:\$\s?[fghFGuvyφϕψ](?:_\w|_\{[^}]*\}|'|\([^$)]*\))*\s?\$) (?:është )?(?:\w+isht )?"
+    r"e (?:vazhdueshme|derivueshme|diferencueshme|integrueshme)\b",
+    # tre pika -> tri pika
+    rf"\btre (?:{F}|{E})\w{{0,2}}\b",
+    # funksion i vazhduar -> funksion i vazhdueshëm
+    r"\bfunksion\w*(?: \$[^$]*\$)?(?: është| janë)? (?:i|e|të) vazhduar\w*",
+    # konvergjon pikësisht -> konvergjon në mënyrë pikësore
+    r"\b(?:konvergj\w+|kufizuar\w*) pikësisht\b|\bpikësisht (?:konvergjent\w*|(?:i|e|të) kufizuar\w*)",
+    # bashkësi hapura -> bashkësi të hapura
+    r"\b(?:bashkësi|bashkësish|pika|pikave|pikës) (?:hapura|mbyllura|lidhura|kufizuara|brendshme|skajshme)\b",
+    # metej -> më tej
+    r"\b(?:metej|mëtej|m['’]etej)\b",
+    # tekst pa ë
+    r"\b(?:eshte|jane|nje|bashkesi\w*|perkufizim\w*|vertetim\w*)\b",
+]
+
+# (nocioni, termi i rekomanduar, varianti)
+TERMAT = [
+    ("mosbarazim / pabarazi", r"\bmosbarazim", r"\bpabarazi"),
+    ("barazim / barazi", r"\bbarazim", r"\bbarazi(?!m)"),
+    ("marrëveshje / konventë", r"\bmarrëveshj", r"\bkonvent"),
+    ("rrethinë / fqinjësi", r"\brrethin", r"\bfqinjësi"),
+    ("tregues / indeks", r"\btregues", r"\bindeks"),
+    ("kufizë / term", r"\bkufiz(?:ë|a|ën|ës|at|ave|ash)\b", r"\bterm(?:i|a|at|ave|in|it|ash)\b"),
+    ("superior / supremum", r"\bsuperior|\binferior", r"\bsuprem|\binfimum"),
+    ("shëmbëllim / imazh", r"\bshëmbëllim", r"\bimazh"),
+    ("pjesë-pjesë / copë-copë", r"\bpjesë-pjesë", r"\bcopë-copë"),
+    ("zgjerim / zgjatim", r"\bzgjerim|\bzgjerohe", r"\bzgjatim|\bzgjate"),
+    ("rrjedhim / pasojë", r"\brrjedhim(?!isht)", r"(?<!si\s)\bpasoj[ëa]"),
+    ("shtyllë / kolonë", r"\bshtyll", r"\bkolon[ëa]"),
+    ("ndërrimtar / komutativ", r"\bndërrimtar", r"\bkomut"),
+    ("gradë / shkallë", r"\b(?:polinom|ekuacion)\w* (?:i|të|e) gradës", r"\b(?:polinom|ekuacion)\w* (?:i|të|e) shkallës"),
+    ("vlera fillestare / Cauchy", r"\bvlerës fillestare", r"\bproblem\w* (?:(?:i|të|e) )?(?:Cauchy|Koshi)"),
+    ("i pashtjellur / i nënkuptuar", r"\bpashtjellur", r"\bnënkuptuar"),
+    ("seri polinomiale / seri fuqish", r"\bseri\w* polinomi?ale", r"\bseri\w* (?:të |e )?fuqi"),
+    ("elips / elipsë", r"\belips(?:i|it|in|e|et|eve)?\b", r"\belips(?:a|ë|ën|ës|ave)\b"),
+    ("teorema Rolle / Rolle-it", rf"\b(?:teorem|formul|mosbarazim|kriter|identitet|shpërndarj)\w* (?:{MATEMATIKANE})\b(?!-)",
+     rf"\b(?:{MATEMATIKANE})-(?:it|ut|së|in|un|n)\b"),
+    ("arctg / arctan", r"\barctg\b", r"\barctan\b"),
+]
+
+
+def lexo(p):
+    """Kthen tekstin e skedarit; formulat e Word-it dalin midis shenjave $."""
+    if p.lower().endswith(".docx"):
+        x = zipfile.ZipFile(p).read("word/document.xml").decode("utf-8")
+        x = re.sub(r"(?s)<m:oMath[ >].*?</m:oMath>",
+                   lambda m: "<w:t>$" + "".join(re.findall(r"<m:t(?: [^>]*)?>([^<]*)", m[0])) + "$</w:t>", x)
+        par = re.findall(r"(?s)<w:p[ >].*?</w:p>", x)
+        t = "\n".join(unescape("".join(re.findall(r"<w:t(?: [^>]*)?>([^<]*)</w:t>", q))) for q in par)
+    else:
+        t = open(p, encoding="utf-8", errors="replace").read()
+        if p.lower().endswith(".tex"):
+            t = re.sub(r"(?<!\\)%.*", "", t)
+            t = re.sub(r'\\"\s*(?:\{([eE])\}|([eE]))', lambda m: {"e": "ë", "E": "Ë"}[m[1] or m[2]], t)
+            t = re.sub(r"\\c(?:\s*\{([cC])\}|\s+([cC])\b)", lambda m: {"c": "ç", "C": "Ç"}[m[1] or m[2]], t)
+    return unicodedata.normalize("NFC", t)
+
+
+def fjalet(t):
+    return set(re.findall(r"[^\W\d_]{4,}", re.sub(r"\$[^$]*\$|\\[a-zA-Z]+|\{[a-z*]+\}", " ", t).lower()))
+
+
+def gjej(p, t, flags=re.I):
+    return re.finditer(p.replace(" ", r"\s+"), t, flags)  # fraza mund të kalojë në rreshtin tjetër
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+        sys.exit(__doc__)
+    t = lexo(sys.argv[1])
+    gjetje = {}
+    for p in NORMA:
+        for m in gjej(p, t):
+            gjetje.setdefault(" ".join(m[0].split()), []).append(t.count("\n", 0, m.start()) + 1)
+    print(f"NORMA, gabime të mundshme: {sum(map(len, gjetje.values()))}")
+    for s, r in sorted(gjetje.items(), key=lambda g: g[1][0]):
+        print(f"  {', '.join(map(str, r[:8]))}{' …' if len(r) > 8 else ''}: {s}")
+    dy = []
+    for emri, a, b in TERMAT:
+        n, k = (len(list(gjej(p, t))) for p in (a, b))
+        if n and k:
+            dy.append(f"  {emri}: {n} dhe {k}")
+    print(f"TERMAT, nocione me dy variante: {len(dy)}", *dy, sep="\n")
+    te_vjetra = set()
+    for d in sys.argv[2:]:
+        for f in glob.glob(os.path.join(d, "**", "*"), recursive=True):
+            if f.lower().endswith((".tex", ".docx", ".md", ".txt")) and not os.path.samefile(f, sys.argv[1]):
+                try:
+                    te_vjetra |= fjalet(lexo(f))
+                except (OSError, KeyError, zipfile.BadZipFile):
+                    pass
+    if te_vjetra:
+        reja = sorted(fjalet(t) - te_vjetra)
+        print(f"FJALË që nuk gjenden në tekstet e vjetra: {len(reja)}", ", ".join(reja), sep="\n  ")
+
+
+if __name__ == "__main__":
+    main()
