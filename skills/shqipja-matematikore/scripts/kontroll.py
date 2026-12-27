@@ -4,7 +4,8 @@
 Përdorimi:  python3 kontroll.py skedari [dosje me tekste të vjetra të autorit ...]
 
 NORMA      gabime të mundshme: gjinia, nyja, "Le" pa "të", mungesa e ë-së
-TERMAT     dy variante për të njëjtin nocion brenda një teksti
+STILI      "një" dhe përemra vetorë të panevojshëm, zakonisht kalk nga anglishtja
+TERMAT     dy variante për të njëjtin nocion brenda të njëjtit tekst
 FJALË      fjalë që nuk gjenden në tekstet e vjetra: gabim shtypi, fjalë e
            shpikur ose term i ri (vetëm kur jepen dosje)
 
@@ -22,7 +23,7 @@ from html import unescape
 # Emra mashkullorë me shumës në -e: në shumës marrin femërore.
 E = ("limite|funksione|integrale|intervale|vargje|ekuacione|polinome|sisteme|elemente|probleme|ushtrime|"
      "përkufizime|rezultate|kritere|barazime|mosbarazime|shënime|transformime|kushte|raste|grupe|kënde|"
-     "segmente|diagrame")
+     "segmente|diagrame|minimume|maksimume|supremume|infimume")
 # Emra femërorë që dalin shpesh pas numrit tri.
 F = ("pika|pjesë|zgjidhje|rrënjë|vlera|mënyra|kufiza|brinjë|faqe|drejtëza|bashkësi|teorema|matrica|"
      "ndryshore|shuma|seri")
@@ -52,6 +53,8 @@ NORMA = [
     r"\b(?:konvergj\w+|kufizuar\w*) pikësisht\b|\bpikësisht (?:konvergjent\w*|(?:i|e|të) kufizuar\w*)",
     # bashkësi hapura -> bashkësi të hapura
     r"\b(?:bashkësi|bashkësish|pika|pikave|pikës) (?:hapura|mbyllura|lidhura|kufizuara|brendshme|skajshme)\b",
+    # minimumët -> minimumet
+    r"\b(?:minimum|maksimum|supremum|infimum)ë(?:t|ve|vet)?\b",
     # në shqip të saktë -> në shqipe të saktë, në shqipen standarde
     r"\bnë shqip të (?:saktë|pastër|mirë|rregullt|qartë|bukur|kulluar|përpiktë|njëtrajt\w+)\b",
     # metej -> më tej
@@ -59,6 +62,11 @@ NORMA = [
     # tekst pa ë
     r"\b(?:eshte|jane|nje|bashkesi\w*|perkufizim\w*|vertetim\w*)\b",
 ]
+
+# Përemra vetorë kryefjalë: mbaresa e foljes e tregon vetë vetën.
+NDIHMESE = r"(?:(?:nuk|do|mund|duhet|të|ta|e|i) )*"
+PEREMRA = [rf"\bunë {NDIHMESE}\w+", rf"\bti {NDIHMESE}\w+(?:n|sh)\b", rf"\bne {NDIHMESE}\w+(?:më|mi)\b",
+           rf"\bju {NDIHMESE}\w+ni\b"]
 
 # (nocioni, termi i rekomanduar, varianti)
 TERMAT = [
@@ -68,7 +76,7 @@ TERMAT = [
     ("rrethinë / fqinjësi", r"\brrethin", r"\bfqinjësi"),
     ("tregues / indeks", r"\btregues", r"\bindeks"),
     ("kufizë / term", r"\bkufiz(?:ë|a|ën|ës|at|ave|ash)\b", r"\bterm(?:i|a|at|ave|in|it|ash)\b"),
-    ("superior / supremum", r"\bsuperior|\binferior", r"\bsuprem|\binfimum"),
+    ("supremum / superior", r"\bsupremum|\binfimum", r"(?<!limiti\s)\b(?:superior|inferior)"),
     ("shëmbëllim / imazh", r"\bshëmbëllim", r"\bimazh"),
     ("pjesë-pjesë / copë-copë", r"\bpjesë-pjesë", r"\bcopë-copë"),
     ("zgjerim / zgjatim", r"\bzgjerim|\bzgjerohe", r"\bzgjatim|\bzgjate"),
@@ -111,17 +119,26 @@ def gjej(p, t, flags=re.I):
     return re.finditer(p.replace(" ", r"\s+"), t, flags)  # fraza mund të kalojë në rreshtin tjetër
 
 
+def shkruaj(titulli, rregullat, t):
+    gjetje = {}
+    for p in rregullat:
+        for m in gjej(p, t):
+            gjetje.setdefault(" ".join(m[0].split()), []).append(t.count("\n", 0, m.start()) + 1)
+    print(f"{titulli}: {sum(map(len, gjetje.values()))}")
+    for s, r in sorted(gjetje.items(), key=lambda g: g[1][0]):
+        print(f"  {', '.join(map(str, r[:8]))}{' …' if len(r) > 8 else ''}: {s}")
+
+
 def main():
     if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         sys.exit(__doc__)
     t = lexo(sys.argv[1])
-    gjetje = {}
-    for p in NORMA:
-        for m in gjej(p, t):
-            gjetje.setdefault(" ".join(m[0].split()), []).append(t.count("\n", 0, m.start()) + 1)
-    print(f"NORMA, gabime të mundshme: {sum(map(len, gjetje.values()))}")
-    for s, r in sorted(gjetje.items(), key=lambda g: g[1][0]):
-        print(f"  {', '.join(map(str, r[:8]))}{' …' if len(r) > 8 else ''}: {s}")
+    shkruaj("NORMA, gabime të mundshme", NORMA, t)
+    shkruaj("STILI, përemra që mund të hiqen", PEREMRA, t)
+    gjitha = re.findall(r"[^\W\d_]+", re.sub(r"\$[^$]*\$|\\[a-zA-Z]+|https?://\S+", " ", t).lower())
+    nje = 100 * gjitha.count("një") / max(len(gjitha), 1)
+    if nje > 1.5 and len(gjitha) > 80:
+        print(f"  “një” del {nje:.1f} herë për 100 fjalë; zakonisht mjafton rreth 1. Hiq ato që përkthejnë “a”")
     dy = []
     for emri, a, b in TERMAT:
         n, k = (len(list(gjej(p, t))) for p in (a, b))
