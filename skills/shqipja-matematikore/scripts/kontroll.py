@@ -52,6 +52,8 @@ NORMA = [
     r"\b(?:konvergj\w+|kufizuar\w*) pikësisht\b|\bpikësisht (?:konvergjent\w*|(?:i|e|të) kufizuar\w*)",
     # bashkësi hapura -> bashkësi të hapura
     r"\b(?:bashkësi|bashkësish|pika|pikave|pikës) (?:hapura|mbyllura|lidhura|kufizuara|brendshme|skajshme)\b",
+    # në shqip të saktë -> në shqipe të saktë, në shqipen standarde
+    r"\bnë shqip të (?:saktë|pastër|mirë|rregullt|qartë|bukur|kulluar|përpiktë|njëtrajt\w+)\b",
     # metej -> më tej
     r"\b(?:metej|mëtej|m['’]etej)\b",
     # tekst pa ë
