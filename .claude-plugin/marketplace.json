@@ -3,12 +3,12 @@
   "owner": {
     "name": "Ermal Feleqi, Universiteti i Vlorës"
   },
-  "description": "Plugin për tekste matematikore në shqip.",
+  "description": "Tekste me përmbajtje matematikore në shqipen standarde.",
   "plugins": [
     {
       "name": "matematika-shqip",
       "source": "./",
-      "description": "Matematikë në shqip të saktë dhe të njëtrajtshme: gjuha dhe termat, kontrolli i teksteve, LaTeX në Word, leksione Beamer."
+      "description": "Ju ndihmon të shkruani tekste me përmbajtje matematikore në shqipen standarde, me stil të kujdesshëm dhe me terminologji të njëtrajtshme."
     }
   ]
 }
