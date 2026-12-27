@@ -68,9 +68,11 @@ Rregullat dhe termat i gjeni te [skills/shqipja-matematikore/SKILL.md](skills/sh
 - Në Word nuk kalojnë citimet me biblatex, `\pageref` dhe teoremat e ndërtuara me tcolorbox. Në fund programi tregon çfarë ka mbetur pa u zgjidhur.
 - Claude mund të gabojë edhe në matematikë, prandaj vërtetimet dhe llogaritjet duhen lexuar me kujdes.
 
-## Vërejtje dhe propozime
+## Vërejtje, sugjerime dhe bashkëpunim
 
-Për terma që mungojnë ose për rregulla të diskutueshme shkruani te *Issues*, në krye të faqes. Shënoni termin, fjalinë ku përdoret dhe, mundësisht, librin ose fjalorin ku gjendet.
+Plugin-i është punë në vazhdim. Mirëpriten vërejtje dhe sugjerime: për terma që mungojnë ose për rregulla të diskutueshme shkruani te *Issues*, në krye të faqes. Shënoni termin, fjalinë ku përdoret dhe, mundësisht, librin ose fjalorin ku gjendet.
+
+Mirëpriten edhe kolegë që dëshirojnë t'i bashkohen nismës, për ta bërë së bashku plugin-in gjithnjë e më të plotë e më të dobishëm. Mjafton të shkruajnë te *Issues*.
 
 ## Autori dhe licenca
 
@@ -80,4 +82,4 @@ Plugin-i shpërndahet me [licencën MIT](LICENSE): kushdo mund ta përdorë, ta 
 
 ## In English
 
-This Claude plugin helps you write texts with mathematical content in standard Albanian, with careful style and consistent terminology. It separates the norm (gender agreement, articles, spelling) from recommended terminology and respects the terms an author already uses. It includes a checking script for LaTeX, Word, Markdown and plain text files, a LaTeX-to-Word converter that keeps numbering, citations, figures and editable formulas, and a method for Beamer lectures. To install it, add this repository as a plugin marketplace with the commands above.
+This Claude plugin helps you write texts with mathematical content in standard Albanian, with careful style and consistent terminology. It separates the norm (gender agreement, articles, spelling) from recommended terminology and respects the terms an author already uses. It includes a checking script for LaTeX, Word, Markdown and plain text files, a LaTeX-to-Word converter that keeps numbering, citations, figures and editable formulas, and a method for Beamer lectures. To install it, add this repository as a plugin marketplace with the commands above. Comments and collaborators are welcome: please open an issue.
