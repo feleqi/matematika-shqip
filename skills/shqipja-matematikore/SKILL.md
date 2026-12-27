@@ -40,7 +40,7 @@ Sets and functions
 Analysis
 
 - inequality: mosbarazim (pabarazi). Equality: barazim (barazi). Convention: marrëveshje (konventë)
-- neighbourhood: rrethinë (fqinjësi). sup, inf: superior, inferior (supremum, infimum). Bounded above: i kufizuar nga sipër
+- neighbourhood: rrethinë (fqinjësi). sup, inf: supremum, infimum (superior, inferior), plural supremumet, infimumet, like minimumet, maksimumet. Bounded above: i kufizuar nga sipër
 - terms of a sequence or series: kufiza (terma). Term by term: kufizë për kufizë. Index: tregues (indeks)
 - indeterminate form: trajtë e pacaktuar (formë e pacaktuar). Difference quotient: raporti i ndryshesave (herësi i diferencave)
 - power series: seri polinomiale (seri fuqish). Ratio and root tests: kriteri i raportit, kriteri i rrënjës
@@ -61,7 +61,8 @@ Algebra, geometry, probability
 
 - Definitions name things, so the verb is "quhet" rather than "është". The defined term goes in bold.
 - Exercises: "Të tregohet se …" or "Të vërtetohet se …". State only what is to be shown; the method goes in a short hint (Udhëzim). A new concept gets its full definition before an example uses it.
-- Leave out "një" where it only copies the English article: "Zgjidhje e … quhet funksion …", "është fushë e renditur". Keep it as a number and in "Për një varg …".
+- "një" is a numeral, not an article. Leave it out wherever it only copies the English "a": "Le të jetë $f$ funksion i vazhdueshëm", "Zgjidhje e … quhet funksion …", "është fushë e renditur". Keep it for the number one, after ka or gjejmë, and in "Për një varg …". In good Albanian mathematical prose it occurs about once in a hundred words.
+- The verb ending already names the person. Leave out unë, ti, ne, ju unless they carry contrast: "nëse përdorni", not "nëse ju përdorni". The same goes for the short form that copies the English "you": "nëse mungon ndonjë term", not "nëse ju mungon ndonjë term".
 - "në" a set or interval rather than "mbi": i vazhdueshëm në $[a,b]$.
 - Names of mathematicians keep their original spelling, and the Albanian noun before them is declined: teorema Rolle, vërtetimi i teoremës Baire. If the author writes "teorema e Rolle-it", use that form everywhere. Ancient names have an Albanian form and are declined: teorema e Pitagorës, aksioma e Arkimedit.
 - Titles capitalise only the first word and proper names. One kind of quotation marks throughout.
