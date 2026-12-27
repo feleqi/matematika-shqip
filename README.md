@@ -2,13 +2,13 @@
 
 # Matematika shqip
 
-**Matematika shqip** ju ndihmon të shkruani tekste me përmbajtje matematikore në shqipen standarde, me stil të kujdesshëm dhe me terminologji të njëtrajtshme. Është plugin për Claude dhe u shërben studentëve për temën e diplomës, mësuesve dhe pedagogëve për leksionet dhe provimet, përkthyesve dhe redaktorëve.
+**Matematika shqip** ndihmon në hartimin e teksteve me përmbajtje matematikore në shqipen standarde, me stil të kujdesshëm dhe me terminologji të njëtrajtshme. Është plugin për Claude dhe u shërben studentëve për temën e diplomës, mësuesve dhe pedagogëve për leksionet dhe provimet, përkthyesve dhe redaktorëve.
 
-Claude e njeh matematikën, por shqipja e tij shpesh çalon: përkthen fjalë për fjalë nga anglishtja, gabon gjininë e emrave në shumës dhe përdor dy terma për të njëjtin nocion brenda një faqeje. Plugin-i i jep rregullat që i mungojnë dhe një program që e kontrollon tekstin.
+Claude e njeh matematikën, por shqipja e tij shpesh çalon: përkthen fjalë për fjalë nga anglishtja, gabon gjininë e emrave në shumës dhe brenda së njëjtës faqe përdor dy terma për të njëjtin nocion. Plugin-i i jep rregullat që i mungojnë dhe programin që kontrollon tekstin.
 
 | Gabim | Drejt |
 |---|---|
-| Le *f* një funksion … | Le të jetë *f* një funksion … |
+| Le *f* një funksion … | Le të jetë *f* funksion … |
 | limitet e mëposhtëm | limitet e mëposhtme |
 | numrat reale | numrat realë |
 | tre zgjidhje | tri zgjidhje |
@@ -19,9 +19,9 @@ Claude e njeh matematikën, por shqipja e tij shpesh çalon: përkthen fjalë p�
 
 Plugin-i ka tri pjesë (*skills*). Claude i përdor vetë, sa herë që puna e kërkon.
 
-- **shqipja-matematikore** mbledh rregullat e gramatikës, të stilit dhe të terminologjisë. Vlen kur shkruani, kur përktheni dhe kur ndreqni një tekst. Programi i kontrollit lexon skedarë LaTeX, Word, Markdown dhe tekst të thjeshtë.
-- **latex-ne-word** e kthen në Word një dokument të shkruar në LaTeX. Teoremat, ekuacionet, figurat dhe citimet i ruajnë numrat, ndërsa formulat mund të ndryshohen drejtpërdrejt në Word.
-- **leksione-beamer** ju ndihmon të përgatitni leksione universitare në Beamer, me vërtetime, shembuj dhe ushtrime.
+- **shqipja-matematikore** mbledh rregullat e gramatikës, të stilit dhe të terminologjisë. Vlen për të shkruar, për të përkthyer dhe për të ndrequr tekste. Programi i kontrollit lexon skedarë LaTeX, Word, Markdown dhe tekst të thjeshtë.
+- **latex-ne-word** kthen në Word dokumentet e shkruara në LaTeX. Teoremat, ekuacionet, figurat dhe citimet i ruajnë numrat, ndërsa formulat mund të ndryshohen drejtpërdrejt në Word.
+- **leksione-beamer** ndihmon për leksione universitare në Beamer, me vërtetime, shembuj dhe ushtrime.
 
 ## Instalimi
 
@@ -41,13 +41,13 @@ Plugin-i ka tri pjesë (*skills*). Claude i përdor vetë, sa herë që puna e k
 
 ## Përdorimi
 
-Kërkojini Claude-it ndihmë me fjalë të zakonshme, si t'i flisnit një kolegu:
+Kërkesat shkruhen me fjalë të zakonshme, si në bisedë me kolegët:
 
-> Kontrolloje këtë temë diplome: gjuhën, termat dhe saktësinë e pohimeve.
+> Kontrollo këtë temë diplome: gjuhën, termat dhe saktësinë e pohimeve.
 
-> Përktheje në shqip këtë kapitull. Unë përdor “supremum” dhe “indeks”.
+> Përkthe në shqip këtë kapitull. Përdor termat “pabarazi” dhe “indeks”.
 
-> Ktheje në Word këtë artikull të shkruar në LaTeX.
+> Kthe në Word këtë artikull të shkruar në LaTeX.
 
 > Përgatit në Beamer leksionin për seritë numerike.
 
@@ -55,7 +55,7 @@ Kërkojini Claude-it ndihmë me fjalë të zakonshme, si t'i flisnit një kolegu
 
 **Norma** përfshin gramatikën dhe drejtshkrimin, dhe shkeljet e saj Claude i ndreq. Për shembull, emrat mashkullorë që e bëjnë shumësin me *-e*, si edhe disa nga ata me *-ra*, në shumës janë të gjinisë femërore: *limitet e mëposhtme*, *tri funksione* ([shpjegimi te Portali Shkollor](https://www.portalishkollor.al/news/drejtperdorimi-i-numerorit-tre)). Fjalët e dyshimta kërkohen te [Fjalori i madh i gjuhës shqipe](https://fjalori.online/) i Akademisë së Shkencave.
 
-**Terminologjia** nuk është kudo e njëjtë: thuhet mosbarazim dhe pabarazi, shtyllë dhe kolonë, tregues dhe indeks. Kur teksti shkruhet nga fillimi, Claude përdor termat që këshillon autori i plugin-it. Nëse ju keni zgjedhur një variant tjetër, e ruan zgjedhjen tuaj dhe kujdeset që variantet të mos përzihen.
+**Terminologjia** nuk është kudo e njëjtë: thuhet mosbarazim dhe pabarazi, shtyllë dhe kolonë, tregues dhe indeks. Kur teksti shkruhet nga fillimi, Claude përdor termat që këshillon autori i plugin-it. Nëse në tekst është zgjedhur tashmë varianti tjetër, e ruan dhe kujdeset që variantet të mos përzihen.
 
 Rregullat dhe termat i gjeni te [skills/shqipja-matematikore/SKILL.md](skills/shqipja-matematikore/SKILL.md).
 
@@ -68,7 +68,7 @@ Rregullat dhe termat i gjeni te [skills/shqipja-matematikore/SKILL.md](skills/sh
 
 ## Vërejtje dhe propozime
 
-Nëse mungon ndonjë term ose ndonjë rregull nuk ju duket i drejtë, shkruani te *Issues*, në krye të kësaj faqeje. Jepni termin, një fjali ku përdoret dhe, nëse mundeni, librin ose fjalorin ku gjendet.
+Për terma që mungojnë ose për rregulla të diskutueshme shkruani te *Issues*, në krye të faqes. Shënoni termin, fjalinë ku përdoret dhe, mundësisht, librin ose fjalorin ku gjendet.
 
 ## Autori dhe licenca
 
