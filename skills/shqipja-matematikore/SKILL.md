@@ -19,7 +19,6 @@ Never invent a word. When a word, its gender or its plural is in doubt, look it 
 - Masculine nouns with a plural in -e or -ra are feminine in the plural: limitet e mëposhtme, funksione të vazhdueshme, vargje të kufizuara, integralet e dyfishta, funksione lineare, "cilat nga funksionet", "asnjëri prej të cilave".
 - Masculine nouns with any other plural stay masculine, and so do numra and parametra, whose ending is -a (numër, numra): numra realë, numra të plotë, vektorë tangjentë, operatorë të kufizuar, shembujt e mëposhtëm.
 - One function is masculine: "$f$ është i vazhdueshëm", not "e vazhdueshme".
-- "tri" before feminine nouns and before the -e/-ra plurals (tri pika, tri zgjidhje, tri funksione, të tria rastet); "tre" before masculine ones (tre numra).
 - Never "Le" without "të": Le të jetë $f$ …, Le të jenë …, Le ta shënojmë …; or Marrim, Shënojmë, Supozojmë.
 - Linked adjectives keep their article: bashkësi të hapura, familje bashkësish të hapura, pikat e brendshme, pikës së brendshme.
 - Continuous is "i vazhdueshëm", not "i vazhduar". "Pikësisht" means "exactly"; pointwise is "në mënyrë pikësore".
@@ -61,12 +60,29 @@ Algebra, geometry, probability
 
 - Definitions name things, so the verb is "quhet" rather than "është". The defined term goes in bold.
 - Exercises: "Të tregohet se …" or "Të vërtetohet se …". State only what is to be shown; the method goes in a short hint (Udhëzim). A new concept gets its full definition before an example uses it.
-- "një" is a numeral, not an article. Leave it out wherever it only copies the English "a": "Le të jetë $f$ funksion i vazhdueshëm", "Zgjidhje e … quhet funksion …", "është fushë e renditur". Keep it for the number one, after ka or gjejmë, and in "Për një varg …". In good Albanian mathematical prose it occurs about once in a hundred words.
+- "një" is a numeral, not an article. Leave it out wherever it only copies the English "a", above all after është and si: "Le të jetë $f$ funksion i vazhdueshëm", "Zgjidhje e … quhet funksion …", "është fushë e renditur". Keep it for the number one, after ka or gjejmë, and in "Për një varg …". In good Albanian mathematical prose it occurs about once in a hundred words.
 - The verb ending already names the person. Leave out unë, ti, ne, ju unless they carry contrast: "nëse përdorni", not "nëse ju përdorni". The same goes for the short form that copies the English "you": "nëse mungon ndonjë term", not "nëse ju mungon ndonjë term".
+- Numeral three: write "tre" before every noun: tre numra, tre pika, tre zgjidhje, të tre rastet. Dictionaries also give "tri" for feminine nouns; if the author's text already uses it, keep it throughout and do not call it an error.
 - "në" a set or interval rather than "mbi": i vazhdueshëm në $[a,b]$.
 - Names of mathematicians keep their original spelling, and the Albanian noun before them is declined: teorema Rolle, vërtetimi i teoremës Baire. If the author writes "teorema e Rolle-it", use that form everywhere. Ancient names have an Albanian form and are declined: teorema e Pitagorës, aksioma e Arkimedit.
 - Titles capitalise only the first word and proper names. One kind of quotation marks throughout.
-- Plain verbs instead of officialese: "vlerësoj", not "kryej vlerësimin e". No overclaiming.
+- No overclaiming.
+
+## Natural style, not wooden Albanian (shqipja e drunjtë)
+
+These points follow Ardian Vehbiu's twelve essays "Shqipja e drunjtë" (Peizazhe të fjalës, 2008–2009, https://peizazhe.com/?s=Shqipja+e+drunjte); the wording and the examples are this plugin's. They are matters of style, judged by ear. Apply them in what you write; in somebody else's text offer them as suggestions, never as errors, and keep the longer form where it says something the shorter one does not.
+
+- A verb with its subject rather than an abstract noun: "vërtetojmë teoremën", not "bëhet vërtetimi i teoremës"; "zgjidhja ekziston", not "kemi ekzistencën e zgjidhjes". Names of objects and sections stay nouns: vërtetimi, integrimi, njehsimi i syprinave.
+- The simple verb rather than an empty verb with a noun: "njehsojmë integralin", not "kryejmë njehsimin e integralit"; "zëvendësojmë", not "bëjmë zëvendësimin". Set phrases stay: marrim parasysh, vëmë në dukje, ka kuptim.
+- "për të", "duke", "pa" with a verb rather than a preposition with a noun: "për të njehsuar limitin", not "për njehsimin e limitit"; "duke përdorur lemën", not "nëpërmjet përdorimit të lemës".
+- No filler nouns: "meqë $f$ është i vazhdueshëm", not "nga fakti që $f$ është i vazhdueshëm"; "integrimi", not "procesi i integrimit"; "gjetja e rrënjëve", not "çështja e gjetjes së rrënjëve". Terms stay: problem i vlerës fillestare, proces Markov.
+- Short prepositions where the long ones are empty: ndaj or krahasuar me for "në raport me", drejt for "në drejtim të", pa for "në mungesë të". "Në lidhje me" and "në varësi të" are fine where they state a mathematical relation: derivati në lidhje me $x$, zgjidhjet në varësi të parametrit.
+- No doubling: "mbetet", not "vazhdon të mbetet"; "të barabartë", not "të barabartë ndërmjet tyre"; "përsërisim", not "përsërisim sërish". But "një dhe vetëm një" states existence and uniqueness and stays.
+- An adverb rather than "në mënyrë të …": uniformisht, menjëherë, njësoj, me kujdes. Keep the phrase where there is no adverb: "në mënyrë pikësore", "në mënyrë të vetme".
+- A full verb rather than "jam" with a participle: "dihet se", not "është e njohur se"; "përcaktohet nga", "varet nga", "përbëhet nga". Properties stay with "jam": $f$ është i kufizuar, bashkësia është e hapur.
+- Cut "i cili është": "funksioni $f$, i vazhdueshëm në $[a,b]$, …".
+- What is known goes first, what is new goes last. The cases leave the order free: "Këtë mosbarazim e vërtetuam më sipër." No needless ai, ajo, ata, ky i fundit.
+- One claim per sentence. Split long chains of genitives.
 
 ## Notation
 
@@ -82,6 +98,6 @@ Algebra, geometry, probability
    python3 scripts/kontroll.py FILE [FOLDER ...]
    ```
 
-   It prints likely errors of the norm, terms used in two variants and, if folders with the author's older texts are given, every word that never occurs in them. A hit is a question, not a verdict: read the sentence first. The script catches common mistakes, not all of them, so read the text as well.
+   It prints likely errors of the norm, signs of wooden style, terms used in two variants and, if folders with the author's older texts are given, every word that never occurs in them. A hit is a question, not a verdict: read the sentence first. The script catches common mistakes, not all of them, so read the text as well.
 3. In somebody else's text, list errors and suggestions separately. Do not replace their terms, and do not change a statement that is false as written, without asking.
 4. Say in one line what was checked.
