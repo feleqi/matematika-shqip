@@ -10,7 +10,9 @@ Apply these rules in the first draft, not as a later correction. There are two k
 - **Norm**: grammar and spelling. A breach is an error: correct it.
 - **Recommended**: one consistent choice among terms and forms that are all in use. Follow it when writing from scratch. If the author, the textbook or the course already uses another established term, such as the variants in brackets below, keep theirs and never call it an error. What is wrong is to use two terms for one notion in the same text.
 
-Never invent a word. If you are not sure of a term, say so and add the English term in brackets.
+Compose in Albanian instead of translating an English sentence, and read each sentence again as an Albanian reader would. A calque such as "të shkruash matematikë" (write mathematics) goes out: "të shkruash tekste me përmbajtje matematikore".
+
+Never invent a word. When a word, its gender or its plural is in doubt, look it up in the dictionary of the Albanian Academy of Sciences: https://fjalori.online/index.php?search=WORD&mode=exact. If a term stays uncertain, say so and add the English term in brackets.
 
 ## Norm
 
@@ -21,6 +23,7 @@ Never invent a word. If you are not sure of a term, say so and add the English t
 - Never "Le" without "të": Le të jetë $f$ …, Le të jenë …, Le ta shënojmë …; or Marrim, Shënojmë, Supozojmë.
 - Linked adjectives keep their article: bashkësi të hapura, familje bashkësish të hapura, pikat e brendshme, pikës së brendshme.
 - Continuous is "i vazhdueshëm", not "i vazhduar". "Pikësisht" means "exactly"; pointwise is "në mënyrë pikësore".
+- "shqip" is an adverb or an adjective: flas shqip, përkthej në shqip, gjuha shqipe. The noun is "shqipja", so with an adjective write "në shqipen standarde", not "në shqip të saktë".
 - "më tej" is two words. Words formed with jo- are one word: joboshe, jokonstant, jonegativ.
 - Always write ë and ç, also when the author's draft or message lacks them.
 
