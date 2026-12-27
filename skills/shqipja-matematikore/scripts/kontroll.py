@@ -4,7 +4,8 @@
 Përdorimi:  python3 kontroll.py skedari [dosje me tekste të vjetra të autorit ...]
 
 NORMA      gabime të mundshme: gjinia, nyja, "Le" pa "të", mungesa e ë-së
-STILI      "një" dhe përemra vetorë të panevojshëm, zakonisht kalk nga anglishtja
+STILI      "një" dhe përemra vetorë të panevojshëm; shprehje të shqipes së drunjtë
+           (sipas serisë së Ardian Vehbiut te Peizazhe të fjalës, 2008-2009)
 TERMAT     dy variante për të njëjtin nocion brenda të njëjtit tekst
 FJALË      fjalë që nuk gjenden në tekstet e vjetra: gabim shtypi, fjalë e
            shpikur ose term i ri (vetëm kur jepen dosje)
@@ -24,7 +25,7 @@ from html import unescape
 E = ("limite|funksione|integrale|intervale|vargje|ekuacione|polinome|sisteme|elemente|probleme|ushtrime|"
      "përkufizime|rezultate|kritere|barazime|mosbarazime|shënime|transformime|kushte|raste|grupe|kënde|"
      "segmente|diagrame|minimume|maksimume|supremume|infimume")
-# Emra femërorë që dalin shpesh pas numrit tri.
+# Emra femërorë që dalin shpesh pas numrit tre ose tri.
 F = ("pika|pjesë|zgjidhje|rrënjë|vlera|mënyra|kufiza|brinjë|faqe|drejtëza|bashkësi|teorema|matrica|"
      "ndryshore|shuma|seri")
 MATEMATIKANE = ("Banach|Bernoulli|Bolzano|Cantor|Cauchy|Darboux|Fermat|Fourier|Gauss|Green|Heine|Hilbert|L'Hôpital|"
@@ -45,8 +46,6 @@ NORMA = [
     # f është e vazhdueshme -> f është i vazhdueshëm
     r"(?-i:\$\s?[fghFGuvyφϕψ](?:_\w|_\{[^}]*\}|'|\([^$)]*\))*\s?\$) (?:është )?(?:\w+isht )?"
     r"e (?:vazhdueshme|derivueshme|diferencueshme|integrueshme)\b",
-    # tre pika -> tri pika
-    rf"\btre (?:{F}|{E})\w{{0,2}}\b",
     # funksion i vazhduar -> funksion i vazhdueshëm
     r"\bfunksion\w*(?: \$[^$]*\$)?(?: është| janë)? (?:i|e|të) vazhduar\w*",
     # konvergjon pikësisht -> konvergjon në mënyrë pikësore
@@ -67,6 +66,26 @@ NORMA = [
 NDIHMESE = r"(?:(?:nuk|do|mund|duhet|të|ta|e|i) )*"
 PEREMRA = [rf"\bunë {NDIHMESE}\w+", rf"\bti {NDIHMESE}\w+(?:n|sh)\b", rf"\bne {NDIHMESE}\w+(?:më|mi)\b",
            rf"\bju {NDIHMESE}\w+ni\b"]
+
+# Shqipja e drunjtë: (shprehja, çfarë mund të vihet në vend të saj). Janë këshilla, jo gabime.
+DRURI = [
+    (r"\bnë raport me\b", "ndaj, krahasuar me"),
+    (r"\bnë drejtim të\b", "drejt, ndaj"),
+    (r"\bnë mungesë\b", "pa, kur mungon"),
+    (r"\bnë pamundësi\b", "pa mundur"),
+    (r"\bnë mënyrë (?!që\b|pikësore\b|të vetme\b)(?:(?:të|shumë) )*\w+", "ndajfolje, ose me + emër"),
+    (r"\bfakti[nt]? (?:që|se)\b", "që, meqë, sepse"),
+    (r"\bproces(?:i|in|it) (?:i|e|të) \w+(?:imit|jes|ies)\b", "vetëm emri: integrimi"),
+    (r"\bçështj(?:a|en|es) (?:e|së) \w+", "vetëm emri"),
+    (r"\b(?:kryej\w*|kryen|kryhe\w*|bëjmë|bëhet|bëhen|realizo\w*) (?:një )?\w{4,}(?:imi|imin|imet|jen)\b",
+     "folja e thjeshtë: njehsojmë, zëvendësojmë"),
+    (r"\b(?:nëpërmjet|përmes|me anë të) (?:përdorimit|zbatimit|njehsimit|llogaritjes|zëvendësimit|shqyrtimit|"
+     r"vërtetimit|integrimit|derivimit|shumëzimit|pjesëtimit|zgjidhjes)\b", "duke + folje: duke përdorur"),
+    (r"\bvazhdon të mbetet\b", "mbetet"),
+    (r"\b(?:është|janë) (?:i|e|të) (?:varur\w*|përbërë\w*) nga\b", "varet nga, përbëhet nga"),
+    (r"\bështë e (?:njohur|ditur) (?:se|që)\b", "dihet se"),
+    (r"\b(?:i cili|e cila|të cilët|të cilat) (?:është|janë) (?:i|e|të)\b", "hiqe: funksioni f, i vazhdueshëm"),
+]
 
 # (nocioni, termi i rekomanduar, varianti)
 TERMAT = [
@@ -90,6 +109,7 @@ TERMAT = [
     ("elips / elipsë", r"\belips(?:i|it|in|e|et|eve)?\b", r"\belips(?:a|ë|ën|ës|ave)\b"),
     ("teorema Rolle / Rolle-it", rf"\b(?:teorem|formul|mosbarazim|kriter|identitet|shpërndarj)\w* (?:{MATEMATIKANE})\b(?!-)",
      rf"\b(?:{MATEMATIKANE})-(?:it|ut|së|in|un|n)\b"),
+    ("tre / tri para emrave femërorë", rf"\btre (?:{F}|{E})\w{{0,2}}\b", rf"\btri(?:a)? (?:{F}|{E})\w{{0,2}}\b"),
     ("arctg / arctan", r"\barctg\b", r"\barctan\b"),
 ]
 
@@ -135,6 +155,13 @@ def main():
     t = lexo(sys.argv[1])
     shkruaj("NORMA, gabime të mundshme", NORMA, t)
     shkruaj("STILI, përemra që mund të hiqen", PEREMRA, t)
+    druri = {}
+    for p, k in DRURI:
+        for m in gjej(p, t):
+            druri.setdefault((" ".join(m[0].lower().split()), k), []).append(t.count("\n", 0, m.start()) + 1)
+    print(f"STILI, shqipe e drunjtë: {sum(map(len, druri.values()))}")
+    for (s, k), r in sorted(druri.items(), key=lambda g: g[1][0]):
+        print(f"  {', '.join(map(str, r[:8]))}{' …' if len(r) > 8 else ''}: {s} → {k}")
     gjitha = re.findall(r"[^\W\d_]+", re.sub(r"\$[^$]*\$|\\[a-zA-Z]+|https?://\S+", " ", t).lower())
     nje = 100 * gjitha.count("një") / max(len(gjitha), 1)
     if nje > 1.5 and len(gjitha) > 80:
