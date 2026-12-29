@@ -23,7 +23,8 @@ Never invent a word. When a word, its gender or its plural is in doubt, look it 
 - Linked adjectives keep their article: bashkësi të hapura, familje bashkësish të hapura, pikat e brendshme, pikës së brendshme.
 - Continuous is "i vazhdueshëm", not "i vazhduar". "Pikësisht" means "exactly"; pointwise is "në mënyrë pikësore".
 - "shqip" is an adverb or an adjective: flas shqip, përkthej në shqip, gjuha shqipe. The noun is "shqipja", so with an adjective write "në shqipen standarde", not "në shqip të saktë".
-- "më tej" is two words. Words formed with jo- are one word: joboshe, jokonstant, jonegativ.
+- "më tej" is two words, "derisa" (until) is one. Words formed with jo- are one word: joboshe, jokonstant, jonegativ, joreal.
+- Feminine nouns in -je take -ja in the definite form: zgjidhje, zgjidhja; ulje, ulja (never "uljea").
 - Always write ë and ç, also when the author's draft or message lacks them.
 
 ## Recommended terms (variants in brackets)
@@ -46,6 +47,7 @@ Analysis
 - calculus: njehsim diferencial dhe integral (kalkulus). Fundamental theorem of calculus: teorema themelore e njehsimit integral
 - initial value problem: problem i vlerës fillestare (problem Cauchy). Stationary: stacionar
 - corollary: rrjedhim (pasojë). Curvature: kurbaturë
+- saddle point, also as the type of an equilibrium: pikë infleksioni (pikë shale, shalë). Add the English word in brackets at first use, because the inflection point of a graph has the same name
 
 Algebra, geometry, probability
 
