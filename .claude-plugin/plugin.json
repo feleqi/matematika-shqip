@@ -1,7 +1,7 @@
 {
   "name": "matematika-shqip",
   "displayName": "Matematika shqip",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Ndihmon për të hartuar tekste me përmbajtje matematikore në shqipen standarde, me stil të kujdesshëm dhe me terminologji të njëtrajtshme. Helps you write texts with mathematical content in standard Albanian, with careful style and consistent terminology.",
   "author": {
     "name": "Ermal Feleqi, Universiteti i Vlorës"
