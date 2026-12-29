@@ -58,6 +58,12 @@ NORMA = [
     r"\bnë shqip të (?:saktë|pastër|mirë|rregullt|qartë|bukur|kulluar|përpiktë|njëtrajt\w+)\b",
     # metej -> më tej
     r"\b(?:metej|mëtej|m['’]etej)\b",
+    # uljea -> ulja, si zgjidhje, zgjidhja
+    r"(?-i:\b[A-ZÇË]?[a-zçë]+jea\b)",
+    # deri sa arrin -> derisa arrin
+    r"\bderi sa\b",
+    # rrënjë jo reale -> rrënjë joreale
+    r"\bjo (?:real|konstant|bosh|negativ|zero|homogjen|linear|periodik)\w*",
     # tekst pa ë
     r"\b(?:eshte|jane|nje|bashkesi\w*|perkufizim\w*|vertetim\w*)\b",
 ]
