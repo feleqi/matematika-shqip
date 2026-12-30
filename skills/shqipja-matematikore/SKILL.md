@@ -25,7 +25,11 @@ Never invent a word. When a word, its gender or its plural is in doubt, look it 
 - "shqip" is an adverb or an adjective: flas shqip, përkthej në shqip, gjuha shqipe. The noun is "shqipja", so with an adjective write "në shqipen standarde", not "në shqip të saktë".
 - "më tej" is two words, "derisa" (until) is one. Words formed with jo- are one word: joboshe, jokonstant, jonegativ, joreal.
 - Feminine nouns in -je take -ja in the definite form: zgjidhje, zgjidhja; ulje, ulja (never "uljea").
+- The article follows the noun before it: i një bashkësie të hapur, but i bashkësisë së hapur. A second modifier takes të: i bashkësisë së mbyllur dhe të kufizuar. So does an adjective with "më": e vlerës më të madhe. Indefinite ablative plural: varg funksionesh të vazhdueshme.
+- A hyphen joins an ending to a letter, a figure or an abbreviation: kufiza e $n$-të, shekulli i 20-të, EDZ-ja. Joint authors take an en dash: teorema Bolzano–Weierstrass.
 - Always write ë and ç, also when the author's draft or message lacks them.
+
+The official spelling rules, reduced to what mathematical texts need, are in `references/drejtshkrimi.md`, with the § numbers of the code: article, plural, ë, consonants, foreign words, one word or two, hyphen, apostrophe, capitals, line ends, dates. Read that file whole before proofreading or writing a long text (thesis, book, lecture, exam), and look there whenever a spelling is in doubt.
 
 ## Recommended terms (variants in brackets)
 
@@ -52,7 +56,7 @@ Analysis
 Algebra, geometry, probability
 
 - matrix column: shtyllë (kolonë). To span: përfton linearisht (shtrin). AB = BA: janë ndërrimtare (komutojnë)
-- degree of a polynomial: gradë (shkallë). Divides: plotpjesëton (pjesëton)
+- degree of a polynomial: gradë (shkallë). Divides: plotpjesëton (pjesëton). Coefficients: koeficiente, koeficientet, so koeficiente konstante (koeficientë konstantë)
 - adjoint operator or system: dual, duale (i adjunguar). Direct sum decomposition: shpërbërje në shumë të drejtpërdrejtë (zbërthim)
 - cosets: klasa njëvlershmërie (klasa fqinje). Ellipse: elips, elipsi (elipsë, elipsa)
 - plate with mass: pllakë. Plane region without mass: figurë
@@ -97,7 +101,7 @@ These points follow Ardian Vehbiu's twelve essays "Shqipja e drunjtë" (Peizazhe
 2. Run the script `scripts/kontroll.py`, in the folder of this file, on each changed .tex, .docx, .md or .txt file:
 
    ```
-   python3 scripts/kontroll.py FILE [FOLDER ...]
+   python3 scripts/kontroll.py FILE [FILE ...] [FOLDER ...]
    ```
 
    It prints likely errors of the norm, signs of wooden style, terms used in two variants and, if folders with the author's older texts are given, every word that never occurs in them. A hit is a question, not a verdict: read the sentence first. The script catches common mistakes, not all of them, so read the text as well.
