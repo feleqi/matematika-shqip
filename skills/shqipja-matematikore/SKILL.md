@@ -12,7 +12,7 @@ Apply these rules in the first draft, not as a later correction. There are two k
 
 Compose in Albanian instead of translating an English sentence, and read each sentence again as an Albanian reader would. A calque such as "të shkruash matematikë" (write mathematics) goes out: "të shkruash tekste me përmbajtje matematikore".
 
-Never invent a word. When a word, its gender or its plural is in doubt, look it up in the dictionary of the Albanian Academy of Sciences: https://fjalori.online/index.php?search=WORD&mode=exact. If a term stays uncertain, say so and add the English term in brackets.
+Never invent a word. Look for the term in `references/termat.md`; when a word, its gender or its plural is in doubt, look it up in the dictionary of the Albanian Academy of Sciences: https://fjalori.online/index.php?search=WORD&mode=exact. If a term stays uncertain, say so and add the English term in brackets.
 
 ## Norm
 
@@ -33,18 +33,20 @@ The official spelling rules, reduced to what mathematical texts need, are in `re
 
 ## Recommended terms (variants in brackets)
 
+The terms of metric spaces and topology, limits, derivatives, integrals, sets and algebra, and the words that mislead, are in `references/termat.md`. Read the section of the field before writing, translating or checking a text in it.
+
 Sets and functions
 
 - complement of a set: plotësi i bashkësisë (plotësues, komplement). Completeness of a space: plotësia
 - nonempty: joboshe. Domain: bashkësi përcaktimi (domen). Image: shëmbëllim (imazh)
 - pointwise: pikësor, pikësore. Piecewise: pjesë-pjesë (copë-copë). Extension of a function or solution: zgjerim (zgjatim)
 - implicit function: funksion i pashtjellur (i nënkuptuar)
-- increasing, decreasing: rritës and zbritës are strict, jozbritës and jorritës are not. Authors differ, so the text should say once what it means
+- increasing, decreasing: rritës and zbritës (zmadhues, zvogëlues) are strict, jozbritës and jorritës are not. Authors differ, so the text should say once what it means
 
 Analysis
 
 - inequality: mosbarazim (pabarazi). Equality: barazim (barazi). Convention: marrëveshje (konventë)
-- neighbourhood: rrethinë (fqinjësi). sup, inf: supremum, infimum (superior, inferior), plural supremumet, infimumet, like minimumet, maksimumet. Bounded above: i kufizuar nga sipër
+- neighbourhood: rrethinë (fqinjësi). sup, inf: supremum, infimum (kufi i përpiktë i sipërm, i poshtëm; superior, inferior), plural supremumet, infimumet, like minimumet, maksimumet. Bounded above: i kufizuar nga sipër
 - terms of a sequence or series: kufiza (terma). Term by term: kufizë për kufizë. Index: tregues (indeks)
 - indeterminate form: trajtë e pacaktuar (formë e pacaktuar). Difference quotient: raporti i ndryshesave (herësi i diferencave)
 - power series: seri polinomiale (seri fuqish). Ratio and root tests: kriteri i raportit, kriteri i rrënjës
@@ -66,6 +68,7 @@ Algebra, geometry, probability
 
 - Definitions name things, so the verb is "quhet" rather than "është". The defined term goes in bold.
 - Exercises: "Të tregohet se …" or "Të vërtetohet se …". State only what is to be shown; the method goes in a short hint (Udhëzim). A new concept gets its full definition before an example uses it.
+- Verbs of statements and proofs: e zëmë se (assume), kënaq kushtin (satisfies; also plotëson), implikon, del se, rrjedh se (implies; also sjell që), vlen, është i vërtetë (holds; also ka vend), mjafton të tregojmë se (it suffices to show), merr vlerën (takes the value), bëhet zero (vanishes), shkon në (tends to), kalojmë në limit (pass to the limit), bie ndesh me (contradicts). Connectives: pra, prandaj, meqë, sepse, anasjellas (conversely), në veçanti (in particular), përndryshe (otherwise).
 - "një" is a numeral, not an article. Leave it out wherever it only copies the English "a", above all after është and si: "Le të jetë $f$ funksion i vazhdueshëm", "Zgjidhje e … quhet funksion …", "është fushë e renditur". Keep it for the number one, after ka or gjejmë, and in "Për një varg …". In good Albanian mathematical prose it occurs about once in a hundred words.
 - The verb ending already names the person. Leave out unë, ti, ne, ju unless they carry contrast: "nëse përdorni", not "nëse ju përdorni". The same goes for the short form that copies the English "you": "nëse mungon ndonjë term", not "nëse ju mungon ndonjë term".
 - Numeral three: write "tre" before every noun: tre numra, tre pika, tre zgjidhje, të tre rastet. Dictionaries also give "tri" for feminine nouns; if the author's text already uses it, keep it throughout and do not call it an error.
