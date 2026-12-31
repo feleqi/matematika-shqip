@@ -69,6 +69,8 @@ NORMA = [
     r"\b(?:metej|mëtej|m['’]etej)\b",
     # uljea -> ulja, si zgjidhje, zgjidhja
     r"(?-i:\b[A-ZÇË]?[a-zçë]+jea\b)",
+    # diski, qarkin, grafikit -> disku, qarkun, grafikut
+    r"\b(?:(?:gjysmë)?(?:disk|qark|hark)|(?:nën)?varg|grafik|bllok|prag|shteg|shok|krah)(?:i|it|in)\b",
     # deri sa arrin -> derisa arrin
     r"\bderi sa\b",
     # rrënjë jo reale -> rrënjë joreale
@@ -173,6 +175,7 @@ TERMAT = [
     ("pikë fikse / e palëvizshme", r"\bpik\w+ fikse", r"\bpik\w+ (?:e|të|së) palëvizshm"),
     ("njëvlershëm / ekuivalent", r"\bnjëvlersh", r"\bekuivalen"),
     ("anasjellas / anasjelltas", r"\banasjell(?:as|ë|a|i|in|it|ës|ën)\b", r"\banasjellt"),
+    ("për x → c / kur x → c", r"\bpër \$[^$\n]{1,30}(?:\\to(?![a-z])|→)", r"\bkur \$[^$\n]{1,30}(?:\\to(?![a-z])|→)"),
     ("shkon / tendon, tenton", r"\bshko(?:n|jnë|jë) (?:në|drejt)\b", r"\bten[dt]o(?:n|jnë|jë) (?:në|te|tek|drejt)\b"),
     ("pambarimisht i vogël / infinitezimal", r"\bpambarimisht (?:i|e|të) vog", r"\binfinitezimal"),
     ("përbërje / kompozim", r"\bpërbërj", r"\bkompozi(?:m|të)"),
