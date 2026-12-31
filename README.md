@@ -6,6 +6,8 @@
 
 Claude e njeh matematikën, por shqipja e tij shpesh çalon: përkthen fjalë për fjalë nga anglishtja, gabon gjininë e emrave në shumës dhe brenda së njëjtës faqe përdor dy terma për të njëjtin nocion. Plugin-i i jep rregullat që i mungojnë dhe programin që kontrollon tekstin.
 
+Rregullat mbështeten te “Drejtshkrimi i gjuhës shqipe” dhe te seria “Shqipja e drunjtë” e gjuhëtarit Ardian Vehbiu. Termat vijnë nga leksionet dhe librat e ushtrimeve të autorit dhe nga libri i Mishel Fundos “Baza të analizës matematike të sotme”. Burimet i gjeni të plota te [Norma, terminologjia dhe stili](#norma-terminologjia-dhe-stili).
+
 | Gabim | Drejt |
 |---|---|
 | Le *f* një funksion … | Le të jetë *f* funksion … |
@@ -55,13 +57,13 @@ Kërkesat shkruhen me fjalë të zakonshme, si në bisedë me kolegët:
 
 ## Norma, terminologjia dhe stili
 
-**Norma** përfshin gramatikën dhe drejtshkrimin, dhe shkeljet e saj Claude i ndreq. Për shembull, emrat mashkullorë që e bëjnë shumësin me *-e*, si edhe disa nga ata me *-ra*, në shumës janë të gjinisë femërore: *limitet e mëposhtme*, *funksionet e vazhdueshme* ([Çerpja dhe Çepani, 2021](https://www.dpublication.com/wp-content/uploads/2021/05/29-1029.pdf), në anglisht). Rregullat e drejtshkrimit janë përmbledhur për tekste matematikore te [drejtshkrimi.md](skills/shqipja-matematikore/references/drejtshkrimi.md), me numrat e paragrafëve të [tekstit zyrtar](https://fjalori.online/drejtshkrimi?all=1), të miratuar nga Kongresi i Drejtshkrimit më 1972. Fjalët e dyshimta kërkohen te [Fjalori i madh i gjuhës shqipe](https://fjalori.online/) i Akademisë së Shkencave.
+**Norma** përfshin gramatikën dhe drejtshkrimin, dhe shkeljet e saj Claude i ndreq. Për shembull, emrat mashkullorë që e bëjnë shumësin me *-e*, si edhe disa nga ata me *-ra*, në shumës janë të gjinisë femërore: *limitet e mëposhtme*, *funksionet e vazhdueshme* ([Çerpja dhe Çepani, 2021](https://www.dpublication.com/wp-content/uploads/2021/05/29-1029.pdf), në anglisht). Rregullat e drejtshkrimit janë përmbledhur për tekste matematikore te [drejtshkrimi.md](skills/shqipja-matematikore/references/drejtshkrimi.md), me numrat e paragrafëve të [“Drejtshkrimit të gjuhës shqipe”](https://fjalori.online/drejtshkrimi?all=1) (Tiranë, 1973), të hartuar sipas vendimeve të Kongresit të Drejtshkrimit. Fjalët e dyshimta kërkohen te [Fjalori i madh i gjuhës shqipe](https://fjalori.online/) i Akademisë së Shkencave.
 
-**Terminologjia** nuk është kudo e njëjtë: thuhet mosbarazim dhe pabarazi, shtyllë dhe kolonë, tregues dhe indeks. Kur teksti shkruhet nga fillimi, Claude përdor termat që këshillon autori i plugin-it. Nëse në tekst është zgjedhur tashmë varianti tjetër, e ruan dhe kujdeset që variantet të mos përzihen.
+**Terminologjia** nuk është kudo e njëjtë: thuhet mosbarazim dhe pabarazi, shtyllë dhe kolonë, tregues dhe indeks. Kur teksti shkruhet nga fillimi, Claude përdor termat që këshillon autori i plugin-it. Nëse në tekst është zgjedhur tashmë varianti tjetër, e ruan dhe kujdeset që variantet të mos përzihen. Termat e analizës, nga hapësirat metrike te integralet, janë mbledhur sipas fushave te [termat.md](skills/shqipja-matematikore/references/termat.md). Pranë tyre jepen edhe termat e Mishel Fundos (“Baza të analizës matematike të sotme”, Shtëpia Botuese e Librit Shkollor, Tiranë, 1987), me numrin e faqes.
 
 **Stili** synon të shmangë “shqipen e drunjtë”: foljet e zbrazëta (“kryejmë njehsimin e integralit” në vend të “njehsojmë integralin”), emrat e tepërt (“fakti që”, “procesi i”), shprehjet si “në mënyrë uniforme” në vend të “uniformisht”. Rregullat mbështeten te seria [Shqipja e drunjtë](https://peizazhe.com/?s=Shqipja+e+drunjte) e gjuhëtarit Ardian Vehbiu te *Peizazhe të fjalës* (2008–2009), ndërsa formulimi dhe shembujt janë të këtij plugin-i. Meqë janë çështje stili, Claude i jep si këshilla, jo si gabime.
 
-Rregullat dhe termat i gjeni te [SKILL.md](skills/shqipja-matematikore/SKILL.md).
+Rregullat dhe termat e tjerë i gjeni te [SKILL.md](skills/shqipja-matematikore/SKILL.md).
 
 ## Kufizimet
 
@@ -84,4 +86,4 @@ Plugin-i shpërndahet me [licencën MIT](LICENSE): kushdo mund ta përdorë, ta 
 
 ## In English
 
-This Claude plugin helps you write texts with mathematical content in standard Albanian, with careful style and consistent terminology. It separates the norm (gender agreement, articles, and the official spelling rules condensed for mathematics) from recommended terminology and respects the terms an author already uses. It includes a checking script for LaTeX, Word, Markdown and plain text files, a LaTeX-to-Word converter that keeps numbering, citations, figures and editable formulas, and a method for Beamer lectures. To install it, add this repository as a plugin marketplace with the commands above. Comments and collaborators are welcome: please open an issue.
+This Claude plugin helps you write texts with mathematical content in standard Albanian, with careful style and consistent terminology. It separates the norm (gender agreement, articles, and the official spelling rules condensed for mathematics) from recommended terminology and respects the terms an author already uses. The rules draw on the official orthography, “Drejtshkrimi i gjuhës shqipe”, and on Ardian Vehbiu's essays on “wooden” Albanian; the terms come from the author's lecture notes and exercise books and from Mishel Fundo's textbook of analysis (Tirana, 1987). The plugin includes a glossary of the terms of analysis, a checking script for LaTeX, Word, Markdown and plain text files, a LaTeX-to-Word converter that keeps numbering, citations, figures and editable formulas, and a method for Beamer lectures. To install it, add this repository as a plugin marketplace with the commands above. Comments and collaborators are welcome: please open an issue.
