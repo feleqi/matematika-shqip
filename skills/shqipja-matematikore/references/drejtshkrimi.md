@@ -1,6 +1,6 @@
 # Spelling rules of standard Albanian, for mathematical texts
 
-These are the rules of "Drejtshkrimi i gjuhës shqipe", the code of the Orthography Congress of 1972, published in 1973, reduced to what mathematical texts need. They follow the full text as reprinted in Prishtina in 1974, and the § numbers are those of the code; the wording and most examples are this plugin's. The rules are also on the dictionary site of the Albanian Academy of Sciences, https://fjalori.online/drejtshkrimi?all=1. Where that page differs from this file, follow the page. For a single word use the dictionary on the same site.
+These are the rules of "Drejtshkrimi i gjuhës shqipe", the code drawn up after the Orthography Congress of 1972 and published in 1973, reduced to what mathematical texts need. They follow the full text as reprinted in Prishtina in 1974, and the § numbers are those of the code; the wording and most examples are this plugin's. The rules are also on the dictionary site of the Albanian Academy of Sciences, https://fjalori.online/drejtshkrimi?all=1. Where that page differs from this file, follow the page. For a single word use the dictionary on the same site.
 
 A breach is an error and is corrected. Where a rule below says "usually", the other form is allowed.
 
@@ -26,7 +26,7 @@ Check this part first. After a noun in the genitive, dative or ablative singular
 ## Plural (§ 38–43)
 
 - Feminine nouns in a stressed vowel, or in unstressed -e or -o, have the same form in the indefinite plural: dy bashkësi, disa zgjidhje, shumë seri (§ 39). Those in -ë have -a or -ë: vlera, mënyra, forma, klasa, nyja; anë, pjesë, degë, rrugë (§ 38).
-- Always -e: masculine nouns in -im, -ion, -ël, -um, -us: mosbarazime, funksione, cikle, minimume, sinuse. Always -ë: nouns in -or, -ik, -ist: vektorë, operatorë, grafikë. Nouns in -ant, -at, -ent, -id, -it, -ont have -ë for persons and animals (studentë) and -e for things: elemente, argumente, segmente, variante (§ 40). By this rule koeficient gives koeficiente, and its adjective is feminine: koeficiente konstante, koeficientet e papërcaktuara. Koeficientë is common too (the state programmes for the Matura exam in mathematics have both); if the author's text uses it, keep it throughout.
+- Always -e: masculine nouns in -im, -ion, -ël, -um, -us: mosbarazime, funksione, cikle, minimume, sinuse. Always -ë: nouns in -or, -ik, -ist: vektorë, operatorë, grafikë. Nouns in -ant, -at, -ent, -id, -it, -ont have -ë for persons and animals (studentë) and -e for things: elemente, argumente, segmente, variante (§ 40). By this rule koeficient gives koeficiente, and its adjective is feminine: koeficiente konstante, koeficientet e pacaktuara. Koeficientë is common too (the state programmes for the Matura exam in mathematics have both); if the author's text uses it, keep it throughout.
 - Nouns in -al, -an, -el, -er, -et, -on go either way: integrale, intervale, plane, modele. Look them up (§ 40).
 - Nouns in -ës and -ues do not change: dy tregues, pjesëtues të përbashkët (§ 41).
 - The adjective, also in the predicate, is feminine after a plural in -e or -ra, masculine after the other endings and after nouns whose stem ends in -r: kënde të ngushta, funksionet janë të vazhdueshme; vektorë të pavarur, numra të plotë, parametra realë (§ 42, 43).
