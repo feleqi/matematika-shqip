@@ -69,6 +69,7 @@ Algebra, geometry, probability
 ## Recommended wording
 
 - Definitions name things, so the verb is "quhet" rather than "është". The defined term goes in bold.
+- Statements and definitions carry a label in brackets, at least the main ones. It names the author, the content or the notions defined, in the nominative and in lower case: Teoremë (mosbarazimi Cauchy), Pohim (krahasimi i normave), Përkufizim (varg Cauchy). It may also continue the word before it: Teoremë (e vlerave të ndërmjetme).
 - Exercises: "Të tregohet se …" or "Të vërtetohet se …". State only what is to be shown; the method goes in a short hint (Udhëzim). A new concept gets its full definition before an example uses it.
 - Verbs of statements and proofs: e zëmë se (assume), kënaq kushtin (satisfies; also plotëson), implikon, del se, rrjedh se (implies; also sjell që), vlen, është i vërtetë (holds; also ka vend), mjafton të tregojmë se (it suffices to show), merr vlerën (takes the value), bëhet zero (vanishes), shkon në (tends to), kalojmë në limit (pass to the limit), bie ndesh me (contradicts). Connectives: pra, prandaj, meqë, sepse, anasjellas (conversely), në veçanti (in particular), përndryshe (otherwise).
 - "një" is a numeral, not an article. Leave it out wherever it only copies the English "a", above all after është and si: "Le të jetë $f$ funksion i vazhdueshëm", "Zgjidhje e … quhet funksion …", "është fushë e renditur". Keep it for the number one, after ka or gjejmë, and in "Për një varg …". In good Albanian mathematical prose it occurs about once in a hundred words.
