@@ -36,6 +36,7 @@ F marks a term found in Mishel Fundo, "Baza të analizës matematike të sotme",
 | English | Recommended | Also in use |
 |---|---|---|
 | tends to | shkon në (F 237) | tendon në (F 150), tenton në |
+| as $x\to c$ | për $x\to c$ | kur $x\to c$ (F 170) |
 | infinitesimal, infinitely large | pambarimisht i vogël, pambarimisht i madh (F 158) | infinitezimal |
 | one-sided limits, left limit, right limit | limite të njëanshme, limit i majtë, limit i djathtë (F 162) | |
 | iterated limits | limite të përsëritura (F 174) | |
