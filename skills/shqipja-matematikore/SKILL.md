@@ -25,6 +25,7 @@ Never invent a word. Look for the term in `references/termat.md`; when a word, i
 - "shqip" is an adverb or an adjective: flas shqip, përkthej në shqip, gjuha shqipe. The noun is "shqipja", so with an adjective write "në shqipen standarde", not "në shqip të saktë".
 - "më tej" is two words, "derisa" (until) is one. Words formed with jo- are one word: joboshe, jokonstant, jonegativ, joreal.
 - Feminine nouns in -je take -ja in the definite form: zgjidhje, zgjidhja; ulje, ulja (never "uljea").
+- Masculine nouns in -k, -g, -h take -u in the definite singular, never -i: disku, diskut, diskun; so gjysmëdisku, qarku, harku, grafiku, vargu, krahu. The digraphs are other letters: rreth, rrethi.
 - The article follows the noun before it: i një bashkësie të hapur, but i bashkësisë së hapur. A second modifier takes të: i bashkësisë së mbyllur dhe të kufizuar. So does an adjective with "më": e vlerës më të madhe. Indefinite ablative plural: varg funksionesh të vazhdueshme.
 - A hyphen joins an ending to a letter, a figure or an abbreviation: kufiza e $n$-të, shekulli i 20-të, EDZ-ja. Joint authors take an en dash: teorema Bolzano–Weierstrass.
 - Always write ë and ç, also when the author's draft or message lacks them.
@@ -48,6 +49,7 @@ Analysis
 - inequality: mosbarazim (pabarazi). Equality: barazim (barazi). Convention: marrëveshje (konventë)
 - neighbourhood: rrethinë (fqinjësi). sup, inf: supremum, infimum (kufi i përpiktë i sipërm, i poshtëm; superior, inferior), plural supremumet, infimumet, like minimumet, maksimumet. Bounded above: i kufizuar nga sipër
 - terms of a sequence or series: kufiza (terma). Term by term: kufizë për kufizë. Index: tregues (indeks)
+- in limits: $f(x)\to\ell$ për $x\to c$ (kur $x\to c$). With a verb the word is kur: kur $x$ shkon në $c$
 - indeterminate form: trajtë e pacaktuar (formë e pacaktuar). Difference quotient: raporti i ndryshesave (herësi i diferencave)
 - power series: seri polinomiale (seri fuqish). Ratio and root tests: kriteri i raportit, kriteri i rrënjës
 - calculus: njehsim diferencial dhe integral (kalkulus). Fundamental theorem of calculus: teorema themelore e njehsimit integral
