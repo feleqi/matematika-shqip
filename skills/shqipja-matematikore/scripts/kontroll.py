@@ -136,6 +136,9 @@ DRURI = [
     (r"\b(?:është|janë) (?:i|e|të) (?:varur\w*|përbërë\w*) nga\b", "varet nga, përbëhet nga"),
     (r"\bështë e (?:njohur|ditur) (?:se|që)\b", "dihet se"),
     (r"\b(?:i cili|e cila|të cilët|të cilat) (?:është|janë) (?:i|e|të)\b", "hiqe: funksioni f, i vazhdueshëm"),
+    # për tekstin që vjen pas; "më poshtë se" është krahasim dhe mbetet
+    (r"\bsi më poshtë\b", "si vijon"),
+    (r"(?<!si\s)\bmë poshtë\b(?! se\b)", "në vijim"),
 ]
 
 # (nocioni, termi i rekomanduar, varianti)
